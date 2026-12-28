@@ -10,7 +10,7 @@ header{height:62px;flex-shrink:0;padding:env(safe-area-inset-top) 16px 0;display
 main{position:relative;flex:1;min-height:0;overflow:hidden}.screen{position:absolute;inset:0;display:none;padding:16px;overflow:auto}.screen.active{display:block;animation:screenIn .28s ease-out}@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .home-screen{padding:0 16px 18px!important;background:radial-gradient(ellipse at 78% 19%,#a84f2630,transparent 37%),linear-gradient(180deg,#101923 0%,#0b121b 72%,#0a1119 100%);scrollbar-width:thin;scrollbar-color:#40505b transparent}
 .home-topline{display:flex;align-items:center;justify-content:space-between;padding:13px 1px 12px;border-bottom:1px solid #ffffff12}
-.home-mark{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:1000;letter-spacing:1.2px;line-height:1}.home-mark-icon{width:32px;height:32px;display:grid;place-items:center;background:linear-gradient(145deg,#ffcc70,#f18b42);color:#18202a;border-radius:9px;font-size:22px;font-weight:1000;box-shadow:0 4px 16px #f29a4240}.home-mark-accent{color:#ffbd68}.home-mark small{display:block;color:#80909d;font-size:7px;letter-spacing:2px;margin-top:5px}
+.home-edition{display:flex;flex-direction:column;gap:4px}.home-edition>span{font-size:7px;font-weight:1000;letter-spacing:2px;color:#778994}.home-edition b{font-size:10px;letter-spacing:1px;color:#e3e8e4}.home-edition i{font-style:normal;color:#e8a65d}
 .home-live{font-size:8px;font-weight:900;letter-spacing:1px;color:#8da19f;border:1px solid #557b6a55;background:#16302555;padding:7px 9px;border-radius:30px}.home-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#79edaa;box-shadow:0 0 9px #79edaa;margin-right:5px}
 .home-hero{height:clamp(220px,32vh,285px);min-height:220px;position:relative;margin:0 -16px 0;padding:23px 17px;overflow:hidden;background:radial-gradient(ellipse at 77% 57%,#d16d3533,transparent 34%),linear-gradient(120deg,#1b2a34 0%,#15212b 50%,#251e1d 100%);border-bottom:1px solid #ffffff13}
 .home-hero:before{content:"";position:absolute;inset:0;opacity:.18;background:repeating-linear-gradient(135deg,transparent 0 17px,#d8d6c51a 18px,transparent 19px 36px);mask-image:linear-gradient(90deg,transparent,#000)}
@@ -38,7 +38,7 @@ footer{padding:0 12px calc(env(safe-area-inset-bottom) + 7px);color:#718292;font
 <main>
 <section id="home" class="screen active home-screen">
   <div class="home-topline">
-    <div class="home-mark"><span class="home-mark-icon">B</span><span>BOULDER<span class="home-mark-accent">/RUSH</span><small>3D ARCADE RUNNER</small></span></div>
+    <div class="home-edition"><span>EXPEDITION LOG</span><b>№ 01 <i>—</i> THE WILD EDGE</b></div>
     <div class="home-live"><i></i> СИСТЕМА ГОТОВА</div>
   </div>
 
