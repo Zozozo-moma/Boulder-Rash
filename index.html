@@ -188,6 +188,7 @@ footer{padding:0 12px calc(env(safe-area-inset-bottom) + 7px);color:#718292;font
 const $=id=>document.getElementById(id);
 const defaults={coins:0,gems:0,best:0,total:0,runs:0,levels:{distance:0,size:0,mass:0,speed:0,magnet:0,armor:0},skin:'stone',owned:['stone'],missions:{smash:0,distance:0,runs:0,combo:0},claimed:[],bonus:false};
 let saved={};try{saved=JSON.parse(localStorage.getItem('boulderRush3D')||'{}')||{}}catch(e){}
+const limits=[100,200,300,450,600,750,900,1100,1300,1550,1800];
 const levelCaps={distance:limits.length-1,size:10,mass:10,speed:10,magnet:10,armor:10};
 const skinPrices={stone:0,metal:500,lava:150,ice:200,disco:350};
 const validSkins=Object.keys(skinPrices);
@@ -201,7 +202,7 @@ let save={...defaults,...saved,
  bonus:saved.bonus===true};
 if(!save.owned.includes('stone'))save.owned.unshift('stone');
 if(!validSkins.includes(save.skin)||!save.owned.includes(save.skin))save.skin='stone';
-const limits=[100,200,300,450,600,750,900,1100,1300,1550,1800];
+
 const distLimit=()=>limits[Math.min(save.levels.distance,limits.length-1)];
 const upgradeData=[
 ['distance','Дистанция','Главное улучшение · энергия качения','+'+(distLimit()-limits[Math.max(0,save.levels.distance-1)])+' м к лимиту','📏'],
