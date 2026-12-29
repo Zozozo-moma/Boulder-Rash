@@ -242,12 +242,13 @@ function tone(freq,type,when,duration,peak,endFreq){if(!audioCtx)return;const o=
 function toggleSound(){soundOn=!soundOn;['soundBtn','homeSoundBtn'].forEach(id=>{let b=$(id);if(!b)return;b.textContent=soundOn?'🔊':'🔇';b.setAttribute('aria-pressed',String(soundOn));b.setAttribute('aria-label',soundOn?'Выключить звук':'Включить звук')});if(soundOn)initAudio()}
 function init3D(){
 if(renderer)return;
-renderer=new THREE.WebGLRenderer({canvas:world,antialias:true,alpha:false,powerPreference:'high-performance'});
-qualityPixelRatio=Math.min(window.devicePixelRatio||1,1.35);renderer.setPixelRatio(qualityPixelRatio);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+const mobileRun=window.matchMedia('(max-width: 700px)').matches||/iPhone|iPad|iPod/i.test(navigator.userAgent);
+renderer=new THREE.WebGLRenderer({canvas:world,antialias:!mobileRun,alpha:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:false});
+qualityPixelRatio=Math.min(window.devicePixelRatio||1,mobileRun?1:1.25);renderer.setPixelRatio(qualityPixelRatio);renderer.shadowMap.enabled=!mobileRun;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
 scene=new THREE.Scene();scene.background=new THREE.Color(0x9cc8bd);scene.fog=new THREE.Fog(0x9cc8bd,24,95);
 camera=new THREE.PerspectiveCamera(57,1,.1,190);camera.position.set(0,7.15,13.4);
 scene.add(new THREE.HemisphereLight(0xe4f6ff,0x596c51,2.1));
-sunLight=new THREE.DirectionalLight(0xffedce,2.4);sunLight.position.set(-5,12,7);sunLight.castShadow=true;sunLight.shadow.mapSize.set(1024,1024);sunLight.shadow.camera.left=-12;sunLight.shadow.camera.right=12;sunLight.shadow.camera.top=20;sunLight.shadow.camera.bottom=-20;scene.add(sunLight);
+sunLight=new THREE.DirectionalLight(0xffedce,2.4);sunLight.position.set(-5,12,7);sunLight.castShadow=!mobileRun;if(!mobileRun){sunLight.shadow.mapSize.set(512,512);sunLight.shadow.camera.left=-12;sunLight.shadow.camera.right=12;sunLight.shadow.camera.top=20;sunLight.shadow.camera.bottom=-20;}scene.add(sunLight);
 groundMat=new THREE.MeshStandardMaterial({color:0x78966d,roughness:1});
 let ground=new THREE.Mesh(new THREE.PlaneGeometry(200,240),groundMat);ground.rotation.x=-Math.PI/2;ground.position.set(0,-1.45,-65);ground.receiveShadow=true;scene.add(ground);
 roadGeo=new THREE.PlaneGeometry(9,240,12,120);roadBaseX=Array.from({length:roadGeo.attributes.position.count},(_,i)=>roadGeo.attributes.position.getX(i));road=new THREE.Mesh(roadGeo,new THREE.MeshStandardMaterial({color:0xb4b28a,roughness:1}));road.rotation.x=-Math.PI/2;road.position.set(0,-1.35,-65);road.receiveShadow=true;scene.add(road);
@@ -283,7 +284,7 @@ function moveLane(direction){if(!running||paused)return;targetLane=Math.max(-2.3
 function tapJump(){if(!running||paused||jumpTime>0)return;jumpTime=.86;playSfx('gem');if(navigator.vibrate)navigator.vibrate(16);showToast('⬆ ПРЫЖОК!');}
 function pauseRun(){if(!running||paused)return;running=false;paused=true;cancelAnimationFrame(raf);$('pause').classList.add('show')}
 function resumeRun(){if(!paused||running)return;$('pause').classList.remove('show');paused=false;running=true;clock.getDelta();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
-function frame(){if(!running)return;let dt=Math.min(clock.getDelta(),.05);if(dt>.037)slowFrames++;else slowFrames=Math.max(0,slowFrames-2);if(slowFrames>95&&qualityPixelRatio>1){qualityPixelRatio=1;renderer.setPixelRatio(qualityPixelRatio);resize3D();slowFrames=0;showToast('⚙️ ГРАФИКА АДАПТИРОВАНА ПОД УСТРОЙСТВО')}step(dt);renderer.render(scene,camera);raf=requestAnimationFrame(frame)}
+function frame(){if(!running)return;try{let dt=Math.min(clock.getDelta(),.05);if(dt>.037)slowFrames++;else slowFrames=Math.max(0,slowFrames-2);if(slowFrames>95&&qualityPixelRatio>1){qualityPixelRatio=1;renderer.setPixelRatio(qualityPixelRatio);resize3D();slowFrames=0;showToast('⚙️ ГРАФИКА АДАПТИРОВАНА ПОД УСТРОЙСТВО')}step(dt);if(running)renderer.render(scene,camera);if(running)raf=requestAnimationFrame(frame)}catch(err){running=false;paused=false;cancelAnimationFrame(raf);world.style.display='none';$('hud').style.display='none';$('biomeName').style.display='none';$('swipeHint').style.display='none';document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$('home').classList.add('active');alert('Ошибка 3D-забега: '+(err&&err.message?err.message:'неизвестная ошибка')+'. Обнови страницу и пришли этот текст.')}}
 function step(dt){
 adTimer+=dt;if(!adVisible&&adTimer>=nextAdAt){adVisible=true;$('runAdReward').style.display='flex';adTimer=0;nextAdAt=13+Math.random()*11;setTimeout(()=>{if(adVisible){adVisible=false;$('runAdReward').style.display='none'}},5200)}
 let limit=distLimit()+(save.bonus?50:0);
