@@ -121,6 +121,8 @@ footer{padding:0 12px calc(env(safe-area-inset-bottom) + 7px);color:#718292;font
 #result .modal{max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain;padding:8px 4px 14px;scrollbar-width:thin}
 #result .modal p{overflow-wrap:anywhere}
 @media(max-height:620px){#result{padding:10px}#result .modal{max-height:calc(100dvh - 20px)}#result .modal h2{font-size:25px}#result .modal .stat{font-size:20px}}
+
+@media(max-height:500px) and (orientation:landscape){#touchControls{bottom:max(10px,env(safe-area-inset-bottom));padding:0 12px}#touchControls button{width:50px;height:50px;border-radius:14px;font-size:21px}#touchControls button.jumpControl{width:62px;height:62px;font-size:11px}#swipeHint{display:none!important}#biomeName{top:76px;padding:7px 12px;font-size:10px}}
 </style></head><body><div id="app">
 <header><div class="brand">BOULDER <span>RUSH 3D</span></div><div class="wallet">🪙 <b id="coins">0</b>　💎 <b id="gems">0</b></div></header>
 <main>
