@@ -115,6 +115,7 @@ footer{padding:0 12px calc(env(safe-area-inset-bottom) + 7px);color:#718292;font
 #touchControls button:active{transform:scale(.92);filter:brightness(1.2)}
 @media(min-width:700px){#touchControls{max-width:620px;margin:auto}}
 #swipeHint{bottom:112px;z-index:5;font-size:10px;padding:10px 12px}
+#combo.combo-hot{color:#ffb84f;text-shadow:0 0 10px #ff8a2b99;animation:comboGlow .55s ease-in-out infinite alternate}@keyframes comboGlow{from{transform:scale(1)}to{transform:scale(1.12)}}
 </style></head><body><div id="app">
 <header><div class="brand">BOULDER <span>RUSH 3D</span></div><div class="wallet">🪙 <b id="coins">0</b>　💎 <b id="gems">0</b></div></header>
 <main>
@@ -288,8 +289,8 @@ else{o.mesh.material.emissive?.setHex(0xff4a2d);o.mesh.scale.multiplyScalar(.96)
 obstacles=obstacles.filter(o=>{if(o.mesh.position.z>12){scene.remove(o.mesh);disposeTree(o.mesh);return false}return true});
 while(obstacles.length<22){let farthest=obstacles.reduce((min,o)=>Math.min(min,o.mesh.position.z),0);spawnObstacle(farthest-6.0);}
 for(let i=fragments.length-1;i>=0;i--){let f=fragments[i];f.vel.y-=9.8*dt;f.mesh.position.addScaledVector(f.vel,dt);f.mesh.rotation.x+=f.spin.x*dt;f.mesh.rotation.y+=f.spin.y*dt;f.life-=dt;if(f.mesh.position.y<-.9){f.mesh.position.y=-.9;f.vel.y*=-.28;f.vel.x*=.72;f.vel.z*=.72}if(f.life<=0){scene.remove(f.mesh);f.mesh.visible=false;fragmentPool.push(f.mesh);fragments.splice(i,1)}}
-if(comboTime>0){comboTime-=dt;if(comboTime<=0)combo=1}
-$('distance').textContent=Math.floor(dist);$('runCoinsHud').textContent=runCoins;$('runSmashHud').textContent=runSmash;$('limit').textContent=limit;$('speed').textContent=Math.round(velocity)+(boostTime>0?' ⚡':'');$('combo').textContent=combo;$('progress').style.width=(dist/limit*100)+'%';$('remaining').textContent='Осталось '+Math.ceil(Math.max(0,limit-dist))+' м';
+if(comboTime>0){comboTime-=dt;if(comboTime<=0){combo=1;$('combo').classList.remove('combo-hot')}}
+$('distance').textContent=Math.floor(dist);$('runCoinsHud').textContent=runCoins;$('runSmashHud').textContent=runSmash;$('limit').textContent=limit;$('speed').textContent=Math.round(velocity)+(boostTime>0?' ⚡':'');$('combo').textContent=combo;$('combo').classList.toggle('combo-hot',combo>=4);$('progress').style.width=(dist/limit*100)+'%';$('remaining').textContent='Осталось '+Math.ceil(Math.max(0,limit-dist))+' м';
 }
 function flashImpact(){let el=$('impactFlash');el.classList.remove('show');void el.offsetWidth;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),150)}
 function showToast(message){let el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(biomeToastTimer);biomeToastTimer=setTimeout(()=>el.classList.remove('show'),1250)}
