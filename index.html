@@ -190,11 +190,11 @@ const limits=[100,200,300,450,600,750,900,1100,1300,1550,1800];
 const distLimit=()=>limits[Math.min(save.levels.distance,limits.length-1)];
 const upgradeData=[
 ['distance','Дистанция','Главное улучшение · энергия качения','+'+(distLimit()-limits[Math.max(0,save.levels.distance-1)])+' м к лимиту','📏'],
-['size','Размер','Валун растёт быстрее и шире зона удара','+4% базового размера за уровень','🪨'],
-['mass','Масса','Тяжелее валун: больше урон и монеты за удар','Урон +25% за уровень · монеты +6% за уровень','💪'],
-['speed','Скорость','Выше начальная скорость','Быстрее разгон','⚡'],
-['magnet','Магнит','Сбор кристаллов','Больше радиус','🧲'],
-['armor','Прочность','Сопротивление ударам','Меньше потери скорости','🛡️']];
+['size','Размер','Валун растёт быстрее и шире зона удара','+4% базового размера · зона удара шире','🪨'],
+['mass','Масса','Тяжелее валун: больше урон и монеты за удар','+25% урона · +6% монет за уровень','💪'],
+['speed','Скорость','Выше начальная скорость','+1.1 к целевой скорости за уровень','⚡'],
+['magnet','Магнит','Сбор кристаллов и бонусов издалека','+0.38 радиуса · +0.62 глубины за уровень','🧲'],
+['armor','Прочность','Сопротивление ударам','Снижает потерю скорости при столкновении','🛡️']];
 function persist(){try{localStorage.setItem('boulderRush3D',JSON.stringify(save));}catch(e){showToast('⚠️ НЕ УДАЛОСЬ СОХРАНИТЬ ПРОГРЕСС');}updateUI()}
 function updateUI(){$('coins').textContent=save.coins;$('gems').textContent=save.gems;$('homeBest').textContent=save.best+' м';$('bestStat').textContent=save.best+' м';$('totalStat').textContent=save.total;$('runsStat').textContent=save.runs;$('coinsStat').textContent=save.coins;$('gemsStat').textContent=save.gems;$('homeLimit').textContent=distLimit()+' м'}
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');renderLists()}
