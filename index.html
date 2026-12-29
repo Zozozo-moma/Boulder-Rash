@@ -306,5 +306,9 @@ function closeResult(){if(!$('result').classList.contains('show'))return;$('resu
 function showHomeFromResult(){$('result').classList.remove('show');showScreen('home')}
 let pointer=false,startX=0,startY=0;world.addEventListener('pointerdown',e=>{if(!running)return;pointer=true;startX=e.clientX;startY=e.clientY;try{world.setPointerCapture(e.pointerId)}catch(err){}});world.addEventListener('pointerup',e=>{if(!pointer)return;let dx=e.clientX-startX,dy=e.clientY-startY;pointer=false;if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)){targetLane=Math.max(-2.35,Math.min(2.35,targetLane+(dx<0?-2.35:2.35)))}else if(dy<-38&&Math.abs(dy)>Math.abs(dx)&&jumpTime<=0){jumpTime=.86;playSfx('gem');showToast('⬆ ПРЫЖОК!')}});world.addEventListener('pointercancel',()=>pointer=false);
 window.addEventListener('keydown',e=>{if(!running)return;if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){e.preventDefault();targetLane=Math.max(-2.35,targetLane-2.35)}if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){e.preventDefault();targetLane=Math.min(2.35,targetLane+2.35)}if((e.key==='ArrowUp'||e.key==='w'||e.key==='W')&&jumpTime<=0){e.preventDefault();jumpTime=.86}if(e.key==='Escape')pauseRun()});
+
+// Preserve the run when Safari or the app is backgrounded.
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)pauseRun();});
+window.addEventListener('orientationchange',()=>{setTimeout(()=>{if(renderer&&world.style.display!=='none')resize3D();},180)});
 updateUI();renderLists();
 </script></body></html>
